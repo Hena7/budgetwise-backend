@@ -4,6 +4,7 @@ import com.insa.budgetwise.dto.ReportResponse;
 import com.insa.budgetwise.service.ReportService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -13,8 +14,8 @@ public class ReportController {
 
     private final ReportService reportService;
 
-    @GetMapping("/user/{userId}")
-    public ResponseEntity<ReportResponse> getUserReport(@PathVariable Long userId) {
-        return ResponseEntity.ok(reportService.getUserReport(userId));
+    @GetMapping
+    public ResponseEntity<ReportResponse> getMyReport(Authentication authentication) {
+        return ResponseEntity.ok(reportService.getMyReport(authentication.getName()));
     }
 }

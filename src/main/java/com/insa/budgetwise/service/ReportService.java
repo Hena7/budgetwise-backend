@@ -10,27 +10,25 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ReportService {
 
-    private final IncomeService incomeService;
-    private final ExpenseService expenseService;
+        private final IncomeService incomeService;
+        private final ExpenseService expenseService;
 
-    public ReportResponse getUserReport(Long userId) {
+        public ReportResponse getMyReport(String email) {
 
-        double totalIncome = incomeService.getIncomesByUserId(userId)
-                .stream()
-                .mapToDouble(Income::getAmount)
-                .sum();
+                double totalIncome = incomeService.getMyIncomes(email)
+                                .stream()
+                                .mapToDouble(Income::getAmount)
+                                .sum();
 
+                double totalExpense = expenseService.getMyExpenses(email)
+                                .stream()
+                                .mapToDouble(Expense::getAmount)
+                                .sum();
 
-        double totalExpense = expenseService.getExpensesByUserId(userId)
-                .stream()
-                .mapToDouble(Expense::getAmount)
-                .sum();
-
-
-        return ReportResponse.builder()
-                .totalIncome(totalIncome)
-                .totalExpense(totalExpense)
-                .netBalance(totalIncome - totalExpense)
-                .build();
-    }
+                return ReportResponse.builder()
+                                .totalIncome(totalIncome)
+                                .totalExpense(totalExpense)
+                                .netBalance(totalIncome - totalExpense)
+                                .build();
+        }
 }
